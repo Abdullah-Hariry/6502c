@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug cpu.exe",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "C:/Users/Abdul/OneDrive/Desktop/cboy/src/cpu.exe",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "C:/Users/Abdul/OneDrive/Desktop/cboy/src",
+            "environment": [],
+            "console": "integratedTerminal",
+            "preLaunchTask": "C/C++: cl.exe build active file"
+        }
+    ]
+}
