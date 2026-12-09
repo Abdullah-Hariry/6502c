@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/abdullah/6503c/6503c/src/cpu'
+relocations:     []
+...
