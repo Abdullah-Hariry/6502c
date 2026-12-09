@@ -3,6 +3,7 @@
 
 #define MAX_MEM (1024 * 64)
 
+uint8_t LDA_IMMEDIATE = 0xA9;
 // 1 byte == 8 bits (uint8)
 
 struct Mem
@@ -16,7 +17,7 @@ struct CPU
     uint16_t SP;
 
     uint8_t X, Y;
-
+  
     // registers 
     uint8_t A;
     uint8_t B;
@@ -30,8 +31,6 @@ struct CPU
     uint8_t Z;
     uint8_t N;
 
-    // opcodes
-    uint8_t LDA_IMMEDIATE;
  
 };
 
@@ -68,7 +67,7 @@ void execute(uint8_t cycles, struct CPU* cpu, struct Mem* memory)
         uint8_t instr = fetch(cpu, memory, cycles);
         switch (instr)
         {
-            case cpu->LDA_IMMEDIATE: // LDA
+            case 0xA9: // LDA_IMMEDIATE
                 cpu->A = fetch(cpu, memory, cycles);
                 cpu->Z = (cpu->A == 0);
                 cpu->N = (cpu->A & 0b10000000) > 0;
@@ -98,7 +97,7 @@ int main()
     struct CPU cpu;
     cpu_reset(&cpu, &memory);
     // start - tiny program
-    // memory.Data[0] = cpu.LDA_IMMEDIATE;
+    memory.Data[0] = 0xA9; 
     execute(2, &cpu, &memory);
     return 0;
 };
