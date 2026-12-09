@@ -81,7 +81,7 @@ void execute(uint8_t cycles, struct CPU* cpu, struct Mem* memory)
     }      
 }
 /* Resets CPU */
-void cpu_reset(struct CPU* cpu, struct Mem* memory )
+void cpu_reset(struct CPU* cpu)
 {
         cpu->PC = 0x00FF;
         cpu->SP = 0x0000;       
@@ -95,9 +95,10 @@ int main()
 {
     struct Mem memory;
     struct CPU cpu;
-    cpu_reset(&cpu, &memory);
+    cpu_reset(&cpu);
+    // mem_initialise(&memory);
     // start - tiny program
-    memory.Data[0] = 0xA9; 
+    memory.Data[0] = 0xA9; // Note this works only when PC is set to zero instead of 255
     execute(2, &cpu, &memory);
     return 0;
 };
