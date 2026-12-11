@@ -4,6 +4,7 @@
 #define MAX_MEM (1024 * 64)
 
 uint8_t LDA_IMMEDIATE = 0xA9;
+uint8_t LDA_ZERO_PAGE = 0xA5;
 // 1 byte == 8 bits (uint8)
 
 struct Mem
@@ -59,6 +60,14 @@ uint8_t fetch(struct CPU* cpu, struct Mem* memory, uint8_t cycles)
     return instr;
 };
 
+/* read byte */
+uint8_t readByte(struct CPU* cpu, struct Mem* memory, uint8_t cycles)
+{
+    uint8_t instr = memory->Data[cpu->PC];
+    cycles--;
+    return instr;
+};
+
 /* Excutes instruction */
 void execute(uint8_t cycles, struct CPU* cpu, struct Mem* memory)
 {
@@ -71,8 +80,13 @@ void execute(uint8_t cycles, struct CPU* cpu, struct Mem* memory)
                 cpu->A = fetch(cpu, memory, cycles);
                 cpu->Z = (cpu->A == 0);
                 cpu->N = (cpu->A & 0b10000000) > 0;
-                break;
-            // case y:
+        
+            case 0xA5: // LDA_ZERO_PAGE 
+                uint8_t zeroPageAddress = fetch(cpu, memory, cycles);
+                cpu->A = readByte(cpu, memory, cycles); 
+                cpu->Z = (cpu->A == 0);
+                cpu->N = (cpu->A & 0b10000000) > 0;
+            break;
 
             default:
                 printf("Instruction not loaded");
